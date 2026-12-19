@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# local database + uploaded receipt photos (never commit)
+data/
+
+# build output
+dist/
+.vercel/
+
+# environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# logs / OS
+*.log
+.DS_Store
+Thumbs.db

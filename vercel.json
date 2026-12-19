@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist/public",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "drizzle/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/trpc/(.*)", "destination": "/api" },
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/app-storage/(.*)", "destination": "/api" },
+    { "source": "/((?!api/|trpc/|app-storage/).*)", "destination": "/index.html" }
+  ]
+}
